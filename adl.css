@@ -1,0 +1,467 @@
+/* =========================================
+   TOKO BUNGA DILA
+   Theme: BOTANICAL LUXURY POP
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Palet utama */
+    --midnight: #102A43;
+    --midnight-light: #243F5A;
+    --turquoise: #6EE7D0;
+    --turquoise-dark: #064E48;
+
+    --coral: #C2413B;
+    --coral-light: #FFF0EC;
+
+    --butter: #FFE8A3;
+    --butter-dark: #493500;
+
+    --lavender: #E9DFFF;
+    --lavender-dark: #432477;
+
+    --ivory: #FFFDF7;
+    --white: #FFFFFF;
+    --ink: #172B3A;
+    --muted: #425466;
+    --line: #CCD7DF;
+
+    /* Font baru */
+    :root {
+    --heading-font: "Berkshire Swash", cursive;
+--body-font: "Montserrat", Arial, sans-serif;
+
+
+    --radius: 20px;
+    --shadow: 0 10px 30px rgba(16, 42, 67, 0.12);
+}
+
+/* RESET */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--body-font);
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--midnight);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    color: var(--coral);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--butter-dark);
+    outline-offset: 4px;
+}
+
+/* SKIP LINK */
+body > a:first-child {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--butter);
+    color: var(--butter-dark);
+    font-weight: 800;
+    transform: translateY(-150%);
+}
+
+body > a:first-child:focus {
+    transform: translateY(0);
+}
+
+/* HEADER: MIDNIGHT + TURQUOISE + CORAL */
+header {
+    position: relative;
+    overflow: hidden;
+    padding: 58px 5% 44px;
+    text-align: center;
+    color: var(--white);
+    background:
+        radial-gradient(
+            circle at 8% 15%,
+            rgba(110, 231, 208, 0.20),
+            transparent 28%
+        ),
+        linear-gradient(
+            125deg,
+            #102A43 0%,
+            #243F5A 65%,
+            #432477 100%
+        );
+    border-bottom: 8px solid var(--turquoise);
+}
+
+header h1 {
+    margin: 0 0 16px;
+    color: var(--white);
+    font-family: "Berkshire Swash", cursive !important;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0;
+}
+
+header p {
+    max-width: 720px;
+    margin: 0 auto 26px;
+    color: var(--white);
+    font-size: 1.05rem;
+}
+
+/* NAVIGASI */
+nav {
+    margin-top: 26px;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: inline-block;
+    padding: 10px 24px;
+    border: 2px solid var(--turquoise);
+    border-radius: 999px;
+    background: var(--turquoise);
+    color: var(--turquoise-dark);
+    font-weight: 800;
+    text-decoration: none;
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+nav a:hover {
+    transform: translateY(-3px);
+    background: var(--butter);
+    border-color: var(--butter);
+    color: var(--butter-dark);
+}
+
+nav a:focus-visible {
+    outline-color: var(--butter);
+}
+
+/* KONTEN */
+main {
+    width: min(1120px, 90%);
+    margin: 52px auto;
+}
+
+section {
+    margin-bottom: 42px;
+}
+
+main h2 {
+    margin: 0 0 22px;
+    color: var(--midnight);
+    font-family: "Berkshire Swash", cursive;
+    font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+main h3 {
+    color: var(--midnight);
+    font-family : "Berkshire Swash", cursive;
+    font-size: 1.55rem;
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+main h4 {
+    color: var(--midnight);
+    font-family: "Berkshire Swash", cursive;
+    font-size: 1.3rem;
+}
+
+main p,
+main li {
+    color: var(--ink);
+}
+
+main p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+main li {
+    margin-bottom: 8px;
+}
+
+/* GAMBAR UTAMA BERANDA */
+main > section:first-child > img {
+    width: 100%;
+    max-width: 760px;
+    max-height: 460px;
+    margin: 26px auto 0;
+    object-fit: cover;
+    border: 6px solid var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* TENTANG: LAVENDER */
+#tentang {
+    padding: 30px;
+    background: var(--lavender);
+    border: 1px solid #C7B4F1;
+    border-left: 8px solid var(--lavender-dark);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* LAYANAN: TURQUOISE */
+main section:has(ul):not(:has(nav ul)) {
+    padding: 28px;
+    background: #DDF8F1;
+    border-left: 8px solid var(--turquoise-dark);
+    border-radius: var(--radius);
+}
+
+/* KONTAK: CORAL MUDA */
+#kontak {
+    padding: 30px;
+    background: var(--coral-light);
+    border: 1px solid #F0C5BC;
+    border-left: 8px solid var(--coral);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+#kontak a {
+    color: var(--midnight);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+#kontak a:hover {
+    color: var(--coral);
+}
+
+/* KARTU PRODUK */
+main article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 28px;
+    padding: 28px;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 7px solid var(--turquoise-dark);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+main article:nth-of-type(3n + 2) {
+    border-top-color: var(--coral);
+}
+
+main article:nth-of-type(3n) {
+    border-top-color: var(--lavender-dark);
+}
+
+main article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px rgba(16, 42, 67, 0.18);
+}
+
+main article h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+main article img {
+    width: 100%;
+    max-width: 440px;
+    max-height: 360px;
+    margin: 0 auto 22px;
+    object-fit: cover;
+    border-radius: 14px;
+    background: var(--ivory);
+    box-shadow: 0 4px 14px rgba(16, 42, 67, 0.10);
+}
+
+main article p:last-child {
+    margin-bottom: 0;
+}
+
+main article p strong {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: var(--butter);
+    color: var(--butter-dark);
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+/* TABEL DATA PRODUK */
+main > section:has(table) {
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background: var(--white);
+    color: var(--ink);
+}
+
+caption {
+    margin-bottom: 16px;
+    color: var(--midnight);
+    font-family: "Berkshire Swash", cursive;
+    font-size: 1.35rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+thead th {
+    background: var(--midnight);
+    color: var(--white);
+    font-weight: 800;
+}
+
+tbody tr:nth-child(4n + 1) {
+    background: #DDF8F1;
+}
+
+tbody tr:nth-child(4n + 2) {
+    background: #FFF0EC;
+}
+
+tbody tr:nth-child(4n + 3) {
+    background: #F0E9FF;
+}
+
+tbody tr:nth-child(4n) {
+    background: #FFF6D9;
+}
+
+tbody tr:hover {
+    outline: 2px solid var(--midnight);
+    outline-offset: -2px;
+}
+
+/* FOOTER */
+footer {
+    padding: 30px 5%;
+    text-align: center;
+    background: var(--midnight);
+    border-top: 8px solid var(--coral);
+}
+
+footer p {
+    margin: 0;
+    color: var(--white);
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 600px) {
+    header {
+        padding: 42px 5% 32px;
+    }
+
+    header h1 {
+        font-size: 2.4rem;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav a {
+        padding: 9px 17px;
+    }
+
+    main {
+        width: 92%;
+        margin: 32px auto;
+    }
+
+    section {
+        margin-bottom: 28px;
+    }
+
+    #tentang,
+    #kontak,
+    main article,
+    main > section:has(table),
+    main section:has(ul):not(:has(nav ul)) {
+        padding: 19px;
+    }
+
+    th,
+    td {
+        padding: 9px 8px;
+        font-size: 0.88rem;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* AKSESIBILITAS GERAK */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
