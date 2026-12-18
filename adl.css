@@ -755,3 +755,19 @@ button:hover {
 button:active {
     transform: scale(0.96);
 }
+/* PERBAIKAN FAQ DARK MODE */
+.faq-question {
+    background-color: #FFE8A3;
+    color: #172B3A;
+    font-weight: 700;
+}
+
+body.dark-mode .faq-question {
+    background-color: #334155 !important;
+    color: #FFFFFF !important;
+}
+
+body.dark-mode .faq-question + div {
+    color: #FFFFFF !important;
+    background-color: #1E293B;
+}
