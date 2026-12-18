@@ -1,153 +1,178 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Admin - Toko Bunga Dila</title>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="../adl.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Toko Bunga Dila</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../adl.css">
 </head>
 
 <body class="bg-slate-100 text-slate-800">
 
-  <div class="min-h-screen flex flex-col md:flex-row">
+    <div class="min-h-screen flex flex-col md:flex-row">
 
-    <!-- SIDEBAR -->
-    <aside class="w-full md:w-64 bg-slate-900 text-white p-6 shrink-0">
+        <!-- SIDEBAR -->
+        <aside class="w-full md:w-64 bg-slate-900 text-white p-6 shrink-0">
 
-      <h1 class="text-2xl font-bold mb-8">
-        Dila Admin
-      </h1>
+            <h1 class="text-2xl font-bold mb-4">
+                Dila Admin
+            </h1>
 
-      <nav class="space-y-3">
-        <a href="dashboard.html"
-          class="block bg-pink-600 rounded-lg px-4 py-3">
-          Dashboard
-        </a>
+            <button id="mobile-menu-toggle"
+                class="mb-4 rounded-lg bg-pink-600 px-4 py-2 text-white md:hidden"
+                aria-expanded="false"
+                aria-controls="nav-menu">
+                ☰ Menu
+            </button>
 
-        <a href="produk.html"
-          class="block hover:bg-slate-700 rounded-lg px-4 py-3">
-          Data Produk
-        </a>
+           <nav id="nav-menu" class="hidden space-y-3 md:block">
 
-        <a href="tambah-produk.html"
-          class="block hover:bg-slate-700 rounded-lg px-4 py-3">
-          Tambah Produk
-        </a>
+                <a href="dashboard.html"
+                    class="block bg-pink-600 rounded-lg px-4 py-3">
+                    Dashboard
+                </a>
 
-        <a href="login.html"
-          class="block hover:bg-slate-700 rounded-lg px-4 py-3">
-          Keluar
-        </a>
-      </nav>
+                <a href="produk.html"
+                    class="block hover:bg-slate-700 rounded-lg px-4 py-3">
+                    Data Produk
+                </a>
 
-    </aside>
+                <a href="tambah-produk.html"
+                    class="block hover:bg-slate-700 rounded-lg px-4 py-3">
+                    Tambah Produk
+                </a>
 
-    <!-- KONTEN UTAMA -->
-    <main class="flex-1 min-w-0 p-6 md:p-8">
+                <a href="login.html"
+                    class="block hover:bg-slate-700 rounded-lg px-4 py-3">
+                    Keluar
+                </a>
 
-      <header class="mb-8">
-        <h2 class="text-3xl font-bold">
-          Dashboard Admin
-        </h2>
+            </nav>
 
-        <p class="text-slate-500 mt-2">
-          Selamat datang di pengelolaan Toko Bunga Dila.
-        </p>
-      </header>
+        </aside>
 
-      <!-- STATISTIK -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <!-- KONTEN UTAMA -->
+        <main class="flex-1 min-w-0 p-6 md:p-8">
 
-        <div class="bg-white p-6 rounded-xl shadow-sm">
-          <p class="text-slate-500">Total Produk</p>
-          <h3 class="text-3xl font-bold mt-2">5</h3>
-        </div>
+            <header class="mb-8">
 
-        <div class="bg-white p-6 rounded-xl shadow-sm">
-          <p class="text-slate-500">Produk Tersedia</p>
-          <h3 class="text-3xl font-bold text-green-600 mt-2">4</h3>
-        </div>
+                <div class="flex flex-wrap justify-between items-center gap-4">
 
-        <div class="bg-white p-6 rounded-xl shadow-sm">
-          <p class="text-slate-500">Produk Habis</p>
-          <h3 class="text-3xl font-bold text-red-600 mt-2">1</h3>
-        </div>
+                    <div>
+                        <h2 class="text-3xl font-bold">
+                            Dashboard Admin
+                        </h2>
 
-      </section>
+                        <p class="text-slate-500 mt-2">
+                            Selamat datang di pengelolaan Toko Bunga Dila.
+                        </p>
+                    </div>
 
-      <!-- RINGKASAN PRODUK -->
-      <section class="bg-white p-6 rounded-xl shadow-sm">
+                    <button id="dark-mode-toggle"
+                        class="rounded-lg bg-pink-500 px-4 py-2 text-white hover:bg-pink-600">
+                        🌙 Dark Mode
+                    </button>
 
-        <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+                </div>
 
-          <h3 class="text-xl font-bold">
-            Ringkasan Produk
-          </h3>
+            </header>
 
-          <a href="produk.html"
-            class="bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-lg">
-            Lihat Semua
-          </a>
+            <!-- STATISTIK -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
 
-        </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <p class="text-slate-500">Total Produk</p>
+                    <h3 class="text-3xl font-bold mt-2">5</h3>
+                </div>
 
-        <div class="overflow-x-auto">
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <p class="text-slate-500">Produk Tersedia</p>
+                    <h3 class="text-3xl font-bold text-green-600 mt-2">4</h3>
+                </div>
 
-          <table class="w-full text-left">
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <p class="text-slate-500">Produk Habis</p>
+                    <h3 class="text-3xl font-bold text-red-600 mt-2">1</h3>
+                </div>
 
-            <thead class="bg-slate-100">
-              <tr>
-                <th class="p-3">Nama Produk</th>
-                <th class="p-3">Harga</th>
-                <th class="p-3">Status</th>
-              </tr>
-            </thead>
+            </section>
 
-            <tbody>
+            <!-- RINGKASAN PRODUK -->
+            <section class="bg-white p-6 rounded-xl shadow-sm">
 
-              <tr class="border-b">
-                <td class="p-3">Mawar Putih Pink</td>
-                <td class="p-3">Rp150.000</td>
-                <td class="p-3">
-                  <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
-                    Tersedia
-                  </span>
-                </td>
-              </tr>
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
 
-              <tr class="border-b">
-                <td class="p-3">Buket Lily</td>
-                <td class="p-3">Rp175.000</td>
-                <td class="p-3">
-                  <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
-                    Tersedia
-                  </span>
-                </td>
-              </tr>
+                    <h3 class="text-xl font-bold">
+                        Ringkasan Produk
+                    </h3>
 
-              <tr>
-                <td class="p-3">Buket Tulip</td>
-                <td class="p-3">Rp200.000</td>
-                <td class="p-3">
-                  <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm">
-                    Habis
-                  </span>
-                </td>
-              </tr>
+                    <a href="produk.html"
+                        class="bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-lg">
+                        Lihat Semua
+                    </a>
 
-            </tbody>
+                </div>
 
-          </table>
+                <div class="overflow-x-auto">
 
-        </div>
+                    <table class="w-full text-left">
 
-      </section>
+                        <thead class="bg-slate-100">
+                            <tr>
+                                <th class="p-3">Nama Produk</th>
+                                <th class="p-3">Harga</th>
+                                <th class="p-3">Status</th>
+                            </tr>
+                        </thead>
 
-    </main>
+                        <tbody>
 
-  </div>
-<script src="../assets/js/main.js"></script>
+                            <tr class="border-b">
+                                <td class="p-3">Mawar Putih Pink</td>
+                                <td class="p-3">Rp150.000</td>
+                                <td class="p-3">
+                                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+                                        Tersedia
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr class="border-b">
+                                <td class="p-3">Buket Lily</td>
+                                <td class="p-3">Rp175.000</td>
+                                <td class="p-3">
+                                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+                                        Tersedia
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="p-3">Buket Tulip</td>
+                                <td class="p-3">Rp200.000</td>
+                                <td class="p-3">
+                                    <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm">
+                                        Habis
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+
 </body>
 </html>

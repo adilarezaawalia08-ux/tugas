@@ -1,151 +1,149 @@
 <!DOCTYPE html>
-<!-- Supaya browser menggunakan standar HTML -->
-
 <html lang="id">
-<!-- Bahasa halaman menggunakan bahasa indonesia -->
 
 <head>
-  <meta charset="UTF-8">
-  <!-- Supaya tulisan dan simbol bisa tampil dengan benar -->
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Supaya tampilan website menyesuaikan ukuran layar -->
-
-  <title>toko bunga dila</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="adl.css">
-  <!-- Judul yang muncul pada tab browser -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Bunga Dila</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="adl.css">
 </head>
+
 <body class="bg-slate-100 text-slate-800">
- <a href="#main-content">Lewati ke konten utama</a>
 
-<header class="bg-slate-900 text-white p-6 md:p-10 rounded-2xl shadow-lg">   
-    <h1>Toko Bunga Dila</h1>
-    <p>Bunga segar untuk setiap momen spesial.</p>
+    <a href="#main-content">Lewati ke konten utama</a>
 
-   <nav aria-label="Navigasi utama" class="mt-6">
-      <ul class="flex flex-wrap gap-4">
-    <li><a href="index.html">Beranda</a></li>
-    <li><a href="katalog.html">Katalog</a></li>
-    <li><a href="tentang.html">Tentang Kami</a></li>
-    <li><a href="kontak.html">Kontak</a></li>
-</ul>
-    </nav>
-    <button id="dark-mode-toggle"
-        class="mt-4 rounded-lg bg-pink-500 px-4 py-2 text-white hover:bg-pink-600 transition">
-    🌙 Dark Mode
-    </button>
-</header>
+    <header class="bg-slate-900 text-white p-6 md:p-10 rounded-2xl shadow-lg">
+        <h1>Toko Bunga Dila</h1>
+        <p>Bunga segar untuk setiap momen spesial.</p>
 
-<main id="main-content" class="mx-auto max-w-6xl p-4 md:p-8 space-y-8">
-<section class="bg-white p-6 md:p-8 rounded-2xl shadow-md">
-        <h2>Selamat Datang di Toko Bunga Dila</h2>
-        <p>
-            Kami menyediakan berbagai macam rangkaian bunga segar
-            untuk ulang tahun, pernikahan, wisuda, dan berbagai
-            momen spesial lainnya.
-        </p>
+        <!-- Tombol menu mobile -->
+        <button id="mobile-menu-toggle"
+            class="mt-6 rounded-lg bg-pink-500 px-4 py-2 text-white md:hidden"
+            aria-expanded="false"
+            aria-controls="nav-menu">
+            ☰ Menu
+        </button>
 
-       <img src="img/bungalily.jpg"
-        alt="Bunga lily segar impor"
-        class="w-full max-w-lg h-auto rounded-xl object-cover"
-        width="500">
-    </section>
+        <!-- Navigasi utama -->
+        <nav id="nav-menu" aria-label="Navigasi utama" class="hidden mt-4 md:block">
+            <ul class="flex flex-col gap-4 md:flex-row">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="katalog.html">Katalog</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
 
-    <section id="tentang" class="bg-white p-6 md:p-8 rounded-2xl shadow-md">
-        <h2>Tentang Kami</h2>
-        <p>
-            Toko Bunga Dila adalah usaha yang menyediakan
-            rangkaian bunga dengan berbagai pilihan sesuai kebutuhan pelanggan.
-        </p>
-    </section>
+        <!-- Tombol dark mode -->
+        <button id="dark-mode-toggle"
+            class="mt-4 rounded-lg bg-pink-500 px-4 py-2 text-white hover:bg-pink-600 transition">
+            🌙 Dark Mode
+        </button>
+    </header>
 
-<section class="bg-white p-6 md:p-8 rounded-2xl shadow-md">
-        <h3>Layanan Kami</h3>
+    <main id="main-content" class="mx-auto max-w-6xl p-4 md:p-8 space-y-8">
 
-        <ul>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
-            <li>Buket bunga</li>
-            <li>Bunga untuk wisuda</li>
-            <li>Bunga untuk ulang tahun</li>
-            <li>Bunga untuk pernikahan</li>
-            <li>Pesanan bunga sesuai permintaan</li>
-        </ul>
-    </section>
+        <!-- Selamat datang -->
+        <section class="bg-white p-6 md:p-8 rounded-2xl shadow-md">
+            <h2>Selamat Datang di Toko Bunga Dila</h2>
+            <p>
+                Kami menyediakan berbagai macam rangkaian bunga segar
+                untuk ulang tahun, pernikahan, wisuda, dan berbagai
+                momen spesial lainnya.
+            </p>
 
-    <section id="kontak" class="bg-white p-6 md:p-8 rounded-2xl shadow-md">
-        <h4>Kontak Kami</h4>
-        <p>
-            Silakan hubungi kami untuk informasi dan pemesanan.
-        </p>
+            <img src="img/bungalily.jpg"
+                alt="Bunga lily segar impor"
+                class="w-full max-w-lg h-auto rounded-xl object-cover"
+                width="500">
+        </section>
 
-        <p>
-            Email:
-            <a href="mailto:tokobungadila@example.com">
-                tokobungadila@example.com
-            </a>
-        </p>
+        <!-- Tentang kami -->
+        <section id="tentang" class="bg-white p-6 md:p-8 rounded-2xl shadow-md">
+            <h2>Tentang Kami</h2>
+            <p>
+                Toko Bunga Dila adalah usaha yang menyediakan
+                rangkaian bunga dengan berbagai pilihan sesuai kebutuhan pelanggan.
+            </p>
+        </section>
 
-        <p>
-            Telepon:
-            <a href="tel:+6281234567890">
-                0812-3456-7890
-            </a>
-        </p>
-    </section>
-<!-- FAQ -->
-<section class="bg-white p-6 md:p-8 rounded-2xl shadow-md">
-  <h2 class="text-2xl font-bold mb-6">Pertanyaan yang Sering Ditanyakan</h2>
+        <!-- Layanan -->
+        <section class="bg-white p-6 md:p-8 rounded-2xl shadow-md">
+            <h3>Layanan Kami</h3>
+            <ul>
+                <li>Buket bunga</li>
+                <li>Bunga untuk wisuda</li>
+                <li>Bunga untuk ulang tahun</li>
+                <li>Bunga untuk pernikahan</li>
+                <li>Pesanan bunga sesuai permintaan</li>
+            </ul>
+        </section>
 
-  <div class="space-y-4">
+        <!-- Kontak -->
+        <section id="kontak" class="bg-white p-6 md:p-8 rounded-2xl shadow-md">
+            <h4>Kontak Kami</h4>
+            <p>Silakan hubungi kami untuk informasi dan pemesanan.</p>
 
-    <div>
-      <button class="faq-question font-semibold text-left w-full p-4 bg-pink-100 rounded-lg">
-        1. Apakah bisa memesan bunga sesuai keinginan?
-      </button>
-      <div class="hidden p-4">
-        Ya, pelanggan dapat memesan rangkaian bunga sesuai keinginan dan kebutuhan.
-      </div>
-    </div>
+            <p>
+                Email:
+                <a href="mailto:tokobungadila@example.com">
+                    tokobungadila@example.com
+                </a>
+            </p>
 
-    <div>
-      <button class="faq-question font-semibold text-left w-full p-4 bg-pink-100 rounded-lg">
-        2. Apakah Toko Bunga Dila menyediakan buket wisuda?
-      </button>
-      <div class="hidden p-4">
-        Ya, kami menyediakan buket bunga khusus untuk acara wisuda.
-      </div>
-    </div>
+            <p>
+                Telepon:
+                <a href="tel:+6281234567890">
+                    0812-3456-7890
+                </a>
+            </p>
+        </section>
 
-    <div>
-      <button class="faq-question font-semibold text-left w-full p-4 bg-pink-100 rounded-lg">
-        3. Bagaimana cara memesan bunga?
-      </button>
-      <div class="hidden p-4">
-        Pelanggan dapat menghubungi kami melalui email atau nomor telepon yang tersedia di halaman Kontak.
-      </div>
-    </div>
+        <!-- FAQ -->
+        <section class="bg-white p-6 md:p-8 rounded-2xl shadow-md">
+            <h2 class="text-2xl font-bold mb-6">
+                Pertanyaan yang Sering Ditanyakan
+            </h2>
 
-  </div>
-</section>
-</main>
+            <div class="space-y-4">
 
-<footer class="bg-slate-900 text-white text-center p-6 mt-8">
-    <p>&copy; 2026 Toko Bunga Dila. Semua hak dilindungi.</p>
-</footer>
+                <div>
+                    <button class="faq-question font-semibold text-left w-full p-4 bg-pink-100 rounded-lg">
+                        1. Apakah bisa memesan bunga sesuai keinginan?
+                    </button>
+                    <div class="hidden p-4">
+                        Ya, pelanggan dapat memesan rangkaian bunga sesuai keinginan dan kebutuhan.
+                    </div>
+                </div>
 
-<script>
-    const tombol = document.getElementById("dark-mode-toggle");
+                <div>
+                    <button class="faq-question font-semibold text-left w-full p-4 bg-pink-100 rounded-lg">
+                        2. Apakah Toko Bunga Dila menyediakan buket wisuda?
+                    </button>
+                    <div class="hidden p-4">
+                        Ya, kami menyediakan buket bunga khusus untuk acara wisuda.
+                    </div>
+                </div>
 
-    tombol.addEventListener("click", function () {
-        document.body.classList.toggle("dark-mode");
+                <div>
+                    <button class="faq-question font-semibold text-left w-full p-4 bg-pink-100 rounded-lg">
+                        3. Bagaimana cara memesan bunga?
+                    </button>
+                    <div class="hidden p-4">
+                        Pelanggan dapat menghubungi kami melalui email atau nomor telepon yang tersedia di halaman Kontak.
+                    </div>
+                </div>
 
-        if (document.body.classList.contains("dark-mode")) {
-            tombol.textContent = "☀️ Light Mode";
-        } else {
-            tombol.textContent = "🌙 Dark Mode";
-        }
-    });
-</script>
-<script src="assets/js/main.js"></script>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-white text-center p-6 mt-8">
+        <p>&copy; 2026 Toko Bunga Dila. Semua hak dilindungi.</p>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
 </body>
 </html>

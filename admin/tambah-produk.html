@@ -1,112 +1,177 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tambah Produk - Toko Bunga Dila</title>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="../adl.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Produk - Toko Bunga Dila</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../adl.css">
 </head>
 
 <body class="bg-slate-100 text-slate-800">
 
-  <div class="min-h-screen flex flex-col md:flex-row">
+    <div class="min-h-screen flex flex-col md:flex-row">
 
-    <!-- SIDEBAR -->
-    <aside class="w-full md:w-64 bg-slate-900 text-white p-6 shrink-0">
-      <h1 class="text-2xl font-bold mb-8">Dila Admin</h1>
+        <!-- SIDEBAR -->
+        <aside class="w-full md:w-64 bg-slate-900 text-white p-6 shrink-0">
 
-      <nav class="space-y-3">
-        <a href="dashboard.html" class="block hover:bg-slate-700 rounded-lg px-4 py-3">
-          Dashboard
-        </a>
+            <h1 class="text-2xl font-bold mb-4">Dila Admin</h1>
 
-        <a href="produk.html" class="block hover:bg-slate-700 rounded-lg px-4 py-3">
-          Data Produk
-        </a>
-
-        <a href="tambah-produk.html" class="block bg-pink-600 rounded-lg px-4 py-3">
-          Tambah Produk
-        </a>
-
-        <a href="login.html" class="block hover:bg-slate-700 rounded-lg px-4 py-3">
-          Keluar
-        </a>
-      </nav>
-    </aside>
-
-    <!-- KONTEN -->
-    <main class="flex-1 min-w-0 p-6 md:p-8">
-
-      <header class="mb-8">
-        <h2 class="text-3xl font-bold">Tambah Produk</h2>
-        <p class="text-slate-500 mt-2">
-          Masukkan informasi produk bunga baru.
-        </p>
-      </header>
-
-      <section class="bg-white p-6 rounded-xl shadow-sm max-w-3xl">
-
-        <form onsubmit="event.preventDefault(); alert('Form produk berhasil disimpan sebagai simulasi.'); this.reset();">
-
-          <div class="mb-5">
-            <label for="nama" class="block font-semibold mb-2">
-              Nama Produk
-            </label>
-            <input type="text" id="nama" required
-              placeholder="Contoh: Buket Mawar"
-              class="w-full border rounded-lg p-3">
-          </div>
-
-          <div class="mb-5">
-            <label for="harga" class="block font-semibold mb-2">
-              Harga Produk
-            </label>
-            <input type="number" id="harga" required min="1"
-              placeholder="Contoh: 150000"
-              class="w-full border rounded-lg p-3">
-          </div>
-
-          <div class="mb-5">
-            <label for="deskripsi" class="block font-semibold mb-2">
-              Deskripsi Produk
-            </label>
-            <textarea id="deskripsi" rows="4" required
-              placeholder="Masukkan deskripsi produk..."
-              class="w-full border rounded-lg p-3"></textarea>
-          </div>
-
-          <div class="mb-6">
-            <label for="status" class="block font-semibold mb-2">
-              Status Produk
-            </label>
-            <select id="status" required
-              class="w-full border rounded-lg p-3">
-              <option value="">Pilih Status</option>
-              <option value="tersedia">Tersedia</option>
-              <option value="habis">Habis</option>
-            </select>
-          </div>
-
-          <div class="flex flex-wrap gap-3">
-            <button type="submit"
-              class="bg-pink-600 hover:bg-pink-700 text-white px-5 py-3 rounded-lg">
-              Simpan Produk
+            <button id="mobile-menu-toggle"
+                class="mb-4 rounded-lg bg-pink-600 px-4 py-2 text-white md:hidden"
+                aria-expanded="false"
+                aria-controls="nav-menu">
+                ☰ Menu
             </button>
 
-            <a href="produk.html"
-              class="bg-slate-200 hover:bg-slate-300 px-5 py-3 rounded-lg">
-              Batal
-            </a>
-          </div>
+            <nav id="nav-menu" class="hidden space-y-3 md:block">
 
-        </form>
+                <a href="dashboard.html"
+                    class="block hover:bg-slate-700 rounded-lg px-4 py-3">
+                    Dashboard
+                </a>
 
-      </section>
+                <a href="produk.html"
+                    class="block hover:bg-slate-700 rounded-lg px-4 py-3">
+                    Data Produk
+                </a>
 
-    </main>
-  </div>
-<script src="../assets/js/main.js"></script>
+                <a href="tambah-produk.html"
+                    class="block bg-pink-600 rounded-lg px-4 py-3">
+                    Tambah Produk
+                </a>
+
+                <a href="login.html"
+                    class="block hover:bg-slate-700 rounded-lg px-4 py-3">
+                    Keluar
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- KONTEN -->
+        <main class="flex-1 min-w-0 p-6 md:p-8">
+
+            <header class="mb-8">
+
+                <div class="flex flex-wrap justify-between items-center gap-4">
+
+                    <div>
+                        <h2 class="text-3xl font-bold">Tambah Produk</h2>
+
+                        <p class="text-slate-500 mt-2">
+                            Masukkan informasi produk bunga baru.
+                        </p>
+                    </div>
+
+                    <button id="dark-mode-toggle"
+                        class="rounded-lg bg-pink-500 px-4 py-2 text-white hover:bg-pink-600">
+                        🌙 Dark Mode
+                    </button>
+
+                </div>
+
+            </header>
+
+            <section class="bg-white p-6 rounded-xl shadow-sm max-w-3xl">
+
+                <form onsubmit="event.preventDefault(); alert('Form produk berhasil disimpan sebagai simulasi.'); this.reset();">
+
+                    <div class="mb-5">
+
+                        <label for="nama" class="block font-semibold mb-2">
+                            Nama Produk
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nama"
+                            name="nama"
+                            required
+                            placeholder="Contoh: Buket Mawar"
+                            class="w-full border rounded-lg p-3">
+
+                    </div>
+
+                    <div class="mb-5">
+
+                        <label for="harga" class="block font-semibold mb-2">
+                            Harga Produk
+                        </label>
+
+                        <input
+                            type="number"
+                            id="harga"
+                            name="harga"
+                            required
+                            min="1"
+                            placeholder="Contoh: 150000"
+                            class="w-full border rounded-lg p-3">
+
+                    </div>
+
+                    <div class="mb-5">
+
+                        <label for="deskripsi" class="block font-semibold mb-2">
+                            Deskripsi Produk
+                        </label>
+
+                        <textarea
+                            id="deskripsi"
+                            name="deskripsi"
+                            rows="4"
+                            required
+                            placeholder="Masukkan deskripsi produk..."
+                            class="w-full border rounded-lg p-3"></textarea>
+
+                    </div>
+
+                    <div class="mb-6">
+
+                        <label for="status" class="block font-semibold mb-2">
+                            Status Produk
+                        </label>
+
+                        <select
+                            id="status"
+                            name="status"
+                            required
+                            class="w-full border rounded-lg p-3">
+
+                            <option value="">Pilih Status</option>
+                            <option value="tersedia">Tersedia</option>
+                            <option value="habis">Habis</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+
+                        <button type="submit"
+                            class="bg-pink-600 hover:bg-pink-700 text-white px-5 py-3 rounded-lg">
+                            Simpan Produk
+                        </button>
+
+                        <a href="produk.html"
+                            class="bg-slate-200 hover:bg-slate-300 px-5 py-3 rounded-lg">
+                            Batal
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+
 </body>
 </html>

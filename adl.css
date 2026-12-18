@@ -771,3 +771,86 @@ body.dark-mode .faq-question + div {
     color: #FFFFFF !important;
     background-color: #1E293B;
 }
+/* =========================================
+   PERBAIKAN MINGGU 9
+   ========================================= */
+
+/* MENU MOBILE */
+@media (max-width: 767px) {
+    header nav.hidden,
+    aside nav.hidden {
+        display: none !important;
+    }
+
+    header nav:not(.hidden),
+    aside nav:not(.hidden) {
+        display: block;
+    }
+
+    header nav ul,
+    aside nav ul {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    aside nav a {
+        display: block;
+    }
+}
+
+/* DARK MODE HALAMAN ADMIN */
+body.dark-mode {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+}
+
+body.dark-mode main,
+body.dark-mode main section,
+body.dark-mode main > div {
+    color: #f8fafc;
+}
+
+body.dark-mode main .bg-white {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+}
+
+body.dark-mode main h1,
+body.dark-mode main h2,
+body.dark-mode main h3,
+body.dark-mode main p,
+body.dark-mode main label {
+    color: #f8fafc;
+}
+
+body.dark-mode main input,
+body.dark-mode main textarea,
+body.dark-mode main select {
+    background-color: #334155;
+    color: #ffffff;
+    border-color: #64748b;
+}
+
+body.dark-mode main input::placeholder,
+body.dark-mode main textarea::placeholder {
+    color: #cbd5e1;
+}
+
+body.dark-mode main thead {
+    background-color: #0f172a;
+}
+
+body.dark-mode main td {
+    color: #ffffff;
+}
+
+/* LOGIN ADMIN */
+body.dark-mode > main.bg-white {
+    background-color: #1e293b !important;
+}
+
+body.dark-mode > main h1,
+body.dark-mode > main p,
+body.dark-mode > main label {
+    color: #ffffff !important;
+}

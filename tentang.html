@@ -4,9 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Tentang Kami - Toko Bunga Dila</title>
-
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="adl.css">
 </head>
@@ -21,33 +19,27 @@
     <header class="bg-slate-900 text-white p-6 md:p-10 shadow-lg rounded-2xl">
 
         <h1>Tentang Toko Bunga Dila</h1>
+        <p>Mengenal lebih dekat Toko Bunga Dila dan layanan kami.</p>
 
-        <p>
-            Mengenal lebih dekat Toko Bunga Dila dan layanan kami.
-        </p>
+        <!-- Tombol menu mobile -->
+        <button id="mobile-menu-toggle"
+            class="mt-6 rounded-lg bg-pink-500 px-4 py-2 text-white md:hidden"
+            aria-expanded="false"
+            aria-controls="nav-menu">
+            ☰ Menu
+        </button>
 
-        <nav aria-label="Navigasi utama" class="mt-6">
-            <ul class="flex flex-wrap gap-4">
-
-                <li>
-                    <a href="index.html">Beranda</a>
-                </li>
-
-                <li>
-                    <a href="katalog.html">Katalog</a>
-                </li>
-
-                <li>
-                    <a href="tentang.html">Tentang Kami</a>
-                </li>
-
-                <li>
-                    <a href="kontak.html">Kontak</a>
-                </li>
-
+        <!-- Navigasi utama -->
+        <nav id="nav-menu" aria-label="Navigasi utama" class="hidden mt-4 md:block">
+            <ul class="flex flex-col gap-4 md:flex-row">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="katalog.html">Katalog</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
             </ul>
         </nav>
 
+        <!-- Dark mode -->
         <button id="dark-mode-toggle"
             class="mt-4 rounded-lg bg-pink-500 px-4 py-2 text-white hover:bg-pink-600 transition">
             🌙 Dark Mode
@@ -55,14 +47,10 @@
 
     </header>
 
+    <main id="main-content" class="mx-auto max-w-6xl p-4 md:p-8 space-y-8">
 
-    <main id="main-content"
-          class="mx-auto max-w-6xl p-4 md:p-8 space-y-8">
-
-        <!-- TENTANG KAMI -->
-
+        <!-- Tentang Kami -->
         <section class="bg-white p-6 md:p-8 rounded-2xl shadow-md">
-
             <h2>Tentang Kami</h2>
 
             <p>
@@ -77,14 +65,10 @@
                 Setiap rangkaian dibuat dengan memperhatikan
                 keindahan dan kebutuhan pelanggan.
             </p>
-
         </section>
 
-
-        <!-- KEUNGGULAN -->
-
+        <!-- Keunggulan -->
         <section class="bg-white p-6 md:p-8 rounded-2xl shadow-md">
-
             <h2>Keunggulan Kami</h2>
 
             <ul>
@@ -94,46 +78,31 @@
                 <li>Cocok untuk berbagai macam momen spesial.</li>
                 <li>Pelayanan yang ramah dan mudah dihubungi.</li>
             </ul>
-
         </section>
 
-
-        <!-- TESTIMONIAL -->
-
+        <!-- Testimonial -->
         <section class="bg-white p-6 md:p-8 rounded-2xl shadow-md">
-
             <h2>Testimonial Pelanggan</h2>
 
             <article>
-
                 <h3>Rina</h3>
-
                 <p>
                     "Bunganya cantik dan rangkaiannya sesuai dengan
                     yang saya inginkan. Cocok sekali untuk hadiah."
                 </p>
-
             </article>
 
-
             <article>
-
                 <h3>Salsa</h3>
-
                 <p>
                     "Pelayanannya ramah dan pilihan bunganya banyak.
                     Hasil buketnya juga terlihat rapi dan indah."
                 </p>
-
             </article>
-
         </section>
 
-
         <!-- CTA -->
-
         <section class="bg-white p-6 md:p-8 rounded-2xl shadow-md">
-
             <h2>Ingin Memesan Bunga?</h2>
 
             <p>
@@ -150,43 +119,14 @@
                class="inline-block rounded-lg bg-slate-700 px-5 py-3 text-white font-semibold hover:bg-slate-800">
                 Hubungi Kami
             </a>
-
         </section>
 
     </main>
 
-
     <footer class="bg-slate-900 text-white text-center p-6 mt-8">
-
-        <p>
-            &copy; 2026 Toko Bunga Dila. Semua hak dilindungi.
-        </p>
-
+        <p>&copy; 2026 Toko Bunga Dila. Semua hak dilindungi.</p>
     </footer>
 
-
-    <script>
-
-        const tombol =
-            document.getElementById("dark-mode-toggle");
-
-        tombol.addEventListener("click", function () {
-
-            document.body.classList.toggle("dark-mode");
-
-            if (document.body.classList.contains("dark-mode")) {
-
-                tombol.textContent = "☀️ Light Mode";
-
-            } else {
-
-                tombol.textContent = "🌙 Dark Mode";
-
-            }
-
-        });
-
-    </script>
-<script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js"></script>
 </body>
 </html>
