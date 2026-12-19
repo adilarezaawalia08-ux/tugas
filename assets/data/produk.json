@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "nama": "Buket Mawar Putih Pink",
+    "jenis": "mawar",
+    "deskripsi": "Buket mawar putih pink yang cocok untuk menyampaikan kasih sayang.",
+    "harga": 150000,
+    "gambar": "img/mawarputihpink.jpg",
+    "alt": "Buket mawar putih dan pink yang elegan"
+  },
+  {
+    "id": 2,
+    "nama": "Buket Lily",
+    "jenis": "lily",
+    "deskripsi": "Buket bunga lily pink dengan tampilan elegan dan segar.",
+    "harga": 175000,
+    "gambar": "img/bungalily.jpg",
+    "alt": "Buket bunga lily pink yang elegan dan segar"
+  },
+  {
+    "id": 3,
+    "nama": "Buket Tulip",
+    "jenis": "tulip",
+    "deskripsi": "Buket tulip pink untuk berbagai acara spesial.",
+    "harga": 200000,
+    "gambar": "img/bungatulip.jpg",
+    "alt": "Buket bunga tulip pink"
+  },
+  {
+    "id": 4,
+    "nama": "Buket Matahari",
+    "jenis": "matahari",
+    "deskripsi": "Buket bunga matahari yang cerah dan cocok untuk hadiah.",
+    "harga": 180000,
+    "gambar": "img/bungamatahari.jpg",
+    "alt": "Buket bunga matahari berwarna kuning"
+  },
+  {
+    "id": 5,
+    "nama": "Buket Thumbelina Pink",
+    "jenis": "campuran",
+    "deskripsi": "Buket berisi berbagai jenis bunga yang dirangkai dengan indah.",
+    "harga": 225000,
+    "gambar": "img/thumbelinabouquetpink.jpg",
+    "alt": "Buket thumbelina pink berisi campuran berbagai jenis bunga"
+  }
+]
