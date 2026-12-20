@@ -854,3 +854,86 @@ body.dark-mode > main p,
 body.dark-mode > main label {
     color: #ffffff !important;
 }
+/* =========================================
+   FIX KONTRAS TULISAN HALAMAN ADMIN
+   ========================================= */
+
+/* Tampilan normal */
+body:not(.dark-mode) main h1,
+body:not(.dark-mode) main h2,
+body:not(.dark-mode) main h3,
+body:not(.dark-mode) main p,
+body:not(.dark-mode) main label,
+body:not(.dark-mode) main td,
+body:not(.dark-mode) main th,
+body:not(.dark-mode) main span {
+    color: #172B3A;
+}
+
+/* Tulisan pada kartu dan tabel */
+body:not(.dark-mode) main .bg-white {
+    color: #172B3A;
+}
+
+/* Dark Mode */
+body.dark-mode main h1,
+body.dark-mode main h2,
+body.dark-mode main h3,
+body.dark-mode main p,
+body.dark-mode main label,
+body.dark-mode main td,
+body.dark-mode main th,
+body.dark-mode main span {
+    color: #FFFFFF !important;
+}
+
+/* Tulisan dalam tabel */
+body.dark-mode main table,
+body.dark-mode main table td {
+    background-color: #334155 !important;
+    color: #FFFFFF !important;
+}
+
+/* Input dan form */
+body.dark-mode main input,
+body.dark-mode main textarea,
+body.dark-mode main select {
+    background-color: #334155 !important;
+    color: #FFFFFF !important;
+    border-color: #64748b !important;
+}
+
+/* Placeholder */
+body.dark-mode main input::placeholder,
+body.dark-mode main textarea::placeholder {
+    color: #CBD5E1 !important;
+}
+/* FIX TULISAN LABEL STATUS DAN TOMBOL ADMIN */
+
+/* Label status */
+body.dark-mode main span {
+    color: #172B3A !important;
+}
+
+/* Tombol putih */
+body.dark-mode main button.bg-white,
+body.dark-mode main a.bg-white {
+    background-color: #FFFFFF !important;
+    color: #102A43 !important;
+}
+
+/* Tulisan di dalam tombol putih */
+body.dark-mode main button.bg-white *,
+body.dark-mode main a.bg-white * {
+    color: #102A43 !important;
+}
+
+/* Tombol simpan */
+body.dark-mode main button.bg-pink-500 {
+    color: #FFFFFF !important;
+}
+
+/* Tulisan tabel */
+body.dark-mode main table td {
+    color: #FFFFFF !important;
+}

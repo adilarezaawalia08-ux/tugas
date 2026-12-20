@@ -1,140 +1,237 @@
-<!DOCTYPE html>
-<html lang="id">
+<?php
+require_once "functions.php";
+require_once "data-produk.php";
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog - Toko Bunga Dila</title>
+$judulHalaman = "Katalog - Toko Bunga Dila";
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="adl.css">
-</head>
+require_once "includes/header.php";
+?>
 
-<body class="bg-slate-100 text-slate-800">
+<main id="main-content" class="mx-auto max-w-6xl p-4 md:p-8 space-y-8">
 
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:bg-white focus:text-black focus:p-2">
-        Lewati ke konten utama
-    </a>
+    <section class="space-y-6">
 
-    <header class="bg-slate-900 text-white p-6 md:p-10 shadow-lg rounded-2xl">
-        <h1>Katalog Toko Bunga Dila</h1>
-        <p>Pilih bunga yang sesuai untuk momen spesialmu.</p>
+        <h2 class="text-3xl font-bold text-center">Produk Bunga</h2>
 
-        <button id="mobile-menu-toggle"
-            class="mt-6 rounded-lg bg-pink-500 px-4 py-2 text-white md:hidden"
-            aria-expanded="false"
-            aria-controls="nav-menu">
-            ☰ Menu
-        </button>
+        <!-- Pencarian dan Filter -->
+        <div class="bg-white rounded-2xl shadow-md p-5 space-y-4">
 
-        <nav id="nav-menu" aria-label="Navigasi utama" class="hidden mt-4 md:block">
-            <ul class="flex flex-col gap-4 md:flex-row">
-                <li><a href="index.html">Beranda</a></li>
-                <li><a href="katalog.php">Katalog</a></li>
-            </ul>
-        </nav>
+            <h3 class="text-xl font-bold">Cari Produk Bunga</h3>
 
-        <button id="dark-mode-toggle"
-            class="mt-4 rounded-lg bg-pink-500 px-4 py-2 text-white hover:bg-pink-600 transition">
-            🌙 Dark Mode
-        </button>
-    </header>
+            <input
+                type="search"
+                id="search-produk"
+                placeholder="Cari nama bunga..."
+                class="w-full border border-gray-300 rounded-lg p-3"
+                aria-label="Cari produk bunga">
 
-    <main id="main-content" class="mx-auto max-w-6xl p-4 md:p-8 space-y-8">
+            <select
+                id="filter-produk"
+                class="w-full border border-gray-300 rounded-lg p-3">
 
-        <section class="space-y-6">
+                <option value="semua">Semua Jenis Bunga</option>
+                <option value="mawar">Mawar</option>
+                <option value="lily">Lily</option>
+                <option value="tulip">Tulip</option>
+                <option value="matahari">Matahari</option>
+                <option value="campuran">Campuran</option>
 
-            <h2 class="text-3xl font-bold text-center">Produk Bunga</h2>
+            </select>
 
-            <div class="bg-white rounded-2xl shadow-md p-5 space-y-4">
+            <select
+                id="sort-produk"
+                class="w-full border border-gray-300 rounded-lg p-3">
 
-                <h3 class="text-xl font-bold">Cari Produk Bunga</h3>
+                <option value="default">Urutan Default</option>
+                <option value="termurah">Harga Termurah</option>
+                <option value="termahal">Harga Termahal</option>
+                <option value="nama">Nama Produk A-Z</option>
 
-                <input
-                    type="search"
-                    id="search-produk"
-                    placeholder="Cari nama bunga..."
-                    class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-pink-400"
-                    aria-label="Cari produk bunga">
+            </select>
 
-                <select
-                    id="filter-produk"
-                    class="w-full border border-gray-300 rounded-lg p-3"
-                    aria-label="Filter jenis bunga">
-
-                    <option value="semua">Semua Jenis Bunga</option>
-                    <option value="mawar">Mawar</option>
-                    <option value="lily">Lily</option>
-                    <option value="tulip">Tulip</option>
-                    <option value="matahari">Matahari</option>
-                    <option value="campuran">Campuran</option>
-                </select>
-
-                <select
-                    id="sort-produk"
-                    class="w-full border border-gray-300 rounded-lg p-3"
-                    aria-label="Urutkan produk">
-
-                    <option value="default">Urutan Default</option>
-                    <option value="termurah">Harga Termurah</option>
-                    <option value="termahal">Harga Termahal</option>
-                    <option value="nama">Nama Produk A-Z</option>
-                </select>
-
-                <p id="jumlah-hasil"
-                    class="font-semibold text-pink-600"
-                    aria-live="polite">
-                    Memuat produk...
-                </p>
-
-            </div>
-
-            <div id="daftar-produk"
-                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            </div>
-
-            <p id="produk-kosong"
-                class="hidden text-center text-red-500 font-semibold">
-                Produk tidak ditemukan. Coba kata kunci lain.
+            <p id="jumlah-hasil" class="font-semibold text-pink-600">
+                Menampilkan <?= count($produk) ?> produk
             </p>
 
-        </section>
+        </div>
 
-        <section class="space-y-4">
+        <!-- Daftar Produk dengan Foreach -->
+        <div id="daftar-produk"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-            <h2 class="text-2xl font-bold">Data Produk</h2>
+            <?php foreach ($produk as $item): ?>
 
-            <div class="overflow-x-auto rounded-xl shadow-md">
+                <article
+                    data-nama="<?= htmlspecialchars(strtolower($item['nama'])) ?>"
+                    data-jenis="<?= htmlspecialchars(strtolower($item['jenis'])) ?>"
+                    data-harga="<?= $item['harga'] ?>"
+                    class="kartu-produk bg-white rounded-2xl shadow-md p-4 transition duration-300 hover:shadow-xl">
 
-                <table class="w-full border-collapse bg-white text-left">
+                    <h3 class="font-bold text-xl mb-3">
+                        <a href="detail.php">
+                            <?= htmlspecialchars($item['nama']) ?>
+                        </a>
+                    </h3>
 
-                    <caption>Daftar harga produk Toko Bunga Dila</caption>
+                    <img
+                        src="<?= htmlspecialchars($item['gambar']) ?>"
+                        alt="<?= htmlspecialchars($item['alt']) ?>"
+                        class="w-full h-56 object-cover rounded-xl"
+                        width="250">
 
-                    <thead>
-                        <tr>
-                            <th scope="col">No</th>
-                            <th scope="col">Nama Produk</th>
-                            <th scope="col">Jenis</th>
-                            <th scope="col">Harga</th>
+                    <p class="mt-3">
+                        <?= htmlspecialchars(singkatDeskripsi($item['deskripsi'], 45)) ?>
+                    </p>
+
+                    <p class="font-semibold mt-2">
+                        Harga: <?= formatRupiah($item['harga']) ?>
+                    </p>
+
+                    <a href="detail.php"
+                        class="inline-block mt-3 bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition">
+                        Lihat Detail
+                    </a>
+
+                </article>
+
+            <?php endforeach; ?>
+
+        </div>
+
+        <p id="produk-kosong"
+            class="hidden text-center text-red-500 font-semibold">
+            Produk tidak ditemukan. Coba kata kunci lain.
+        </p>
+
+    </section>
+
+    <!-- Tabel Data Produk -->
+    <section class="space-y-4">
+
+        <h2 class="text-2xl font-bold">Data Produk</h2>
+
+        <div class="overflow-x-auto rounded-xl shadow-md">
+
+            <table class="w-full border-collapse bg-white text-left">
+
+                <caption>Daftar harga produk Toko Bunga Dila</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">No</th>
+                        <th scope="col">Nama Produk</th>
+                        <th scope="col">Jenis</th>
+                        <th scope="col">Harga</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabel-produk">
+
+                    <?php foreach ($produk as $index => $item): ?>
+
+                        <tr
+                            class="baris-produk"
+                            data-nama="<?= htmlspecialchars(strtolower($item['nama'])) ?>"
+                            data-jenis="<?= htmlspecialchars(strtolower($item['jenis'])) ?>"
+                            data-harga="<?= $item['harga'] ?>">
+
+                            <th scope="row"><?= $index + 1 ?></th>
+
+                            <td><?= htmlspecialchars($item['nama']) ?></td>
+
+                            <td><?= htmlspecialchars($item['jenis']) ?></td>
+
+                            <td><?= formatRupiah($item['harga']) ?></td>
+
                         </tr>
-                    </thead>
 
-                    <tbody id="tabel-produk">
-                    </tbody>
+                    <?php endforeach; ?>
 
-                </table>
+                </tbody>
 
-            </div>
-        </section>
+            </table>
 
-    </main>
+        </div>
 
-    <footer class="bg-slate-900 text-white text-center p-6 mt-8">
-        <p>&copy; 2026 Toko Bunga Dila. Semua hak dilindungi.</p>
-    </footer>
+    </section>
 
-    <script src="assets/js/katalog.js"></script>
-    <script src="assets/js/main.js"></script>
+</main>
 
-</body>
-</html>
+<!-- Search, Filter, dan Sort -->
+<script>
+    const pencarian = document.getElementById("search-produk");
+    const filter = document.getElementById("filter-produk");
+    const pengurutan = document.getElementById("sort-produk");
+    const daftarProduk = document.getElementById("daftar-produk");
+    const tabelProduk = document.getElementById("tabel-produk");
+    const jumlahHasil = document.getElementById("jumlah-hasil");
+    const produkKosong = document.getElementById("produk-kosong");
+
+    function tampilkanProduk() {
+        const kataKunci = pencarian.value.toLowerCase().trim();
+        const jenisDipilih = filter.value;
+
+        const kartu = Array.from(
+            daftarProduk.querySelectorAll(".kartu-produk")
+        );
+
+        const baris = Array.from(
+            tabelProduk.querySelectorAll(".baris-produk")
+        );
+
+        let hasil = kartu.filter(function(produk) {
+            const cocokNama = produk.dataset.nama.includes(kataKunci);
+
+            const cocokJenis =
+                jenisDipilih === "semua" ||
+                produk.dataset.jenis === jenisDipilih;
+
+            return cocokNama && cocokJenis;
+        });
+
+        if (pengurutan.value === "termurah") {
+            hasil.sort((a, b) =>
+                Number(a.dataset.harga) - Number(b.dataset.harga)
+            );
+        } else if (pengurutan.value === "termahal") {
+            hasil.sort((a, b) =>
+                Number(b.dataset.harga) - Number(a.dataset.harga)
+            );
+        } else if (pengurutan.value === "nama") {
+            hasil.sort((a, b) =>
+                a.dataset.nama.localeCompare(b.dataset.nama)
+            );
+        }
+
+        kartu.forEach(produk => produk.hidden = true);
+        baris.forEach(produk => produk.hidden = true);
+
+        hasil.forEach((produk, index) => {
+            produk.hidden = false;
+            daftarProduk.appendChild(produk);
+
+            const barisCocok = baris.find(
+                item => item.dataset.nama === produk.dataset.nama
+            );
+
+            if (barisCocok) {
+                barisCocok.hidden = false;
+                barisCocok.querySelector("th").textContent = index + 1;
+                tabelProduk.appendChild(barisCocok);
+            }
+        });
+
+        jumlahHasil.textContent =
+            `Menampilkan ${hasil.length} dari ${kartu.length} produk`;
+
+        produkKosong.classList.toggle("hidden", hasil.length !== 0);
+    }
+
+    pencarian.addEventListener("input", tampilkanProduk);
+    filter.addEventListener("change", tampilkanProduk);
+    pengurutan.addEventListener("change", tampilkanProduk);
+</script>
+
+<?php
+require_once "includes/footer.php";
+?>
