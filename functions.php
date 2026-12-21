@@ -1,3 +1,4 @@
+
 <?php
 
 // Fungsi untuk mengubah angka menjadi format Rupiah
@@ -14,4 +15,25 @@ function singkatDeskripsi($teks, $panjang = 45) {
     return $teks;
 }
 
+// Fungsi untuk menentukan status stok produk
+function tentukanStatusStok($stok) {
+    if ($stok <= 0) {
+        return "Habis";
+    } elseif ($stok < 5) {
+        return "Menipis";
+    } else {
+        return "Tersedia";
+    }
+}
+
 ?>
+// Fungsi menentukan status stok produk
+function tentukanStatusStok($stok) {
+    if ($stok <= 0) {
+        return "Habis";
+    } elseif ($stok < 5) {
+        return "Menipis";
+    } else {
+        return "Tersedia";
+    }
+}

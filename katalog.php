@@ -1,3 +1,4 @@
+
 <?php
 require_once "functions.php";
 require_once "data-produk.php";
@@ -18,44 +19,50 @@ require_once "includes/header.php";
 
             <h3 class="text-xl font-bold">Cari Produk Bunga</h3>
 
-            <input
-                type="search"
-                id="search-produk"
+            <input type="search" id="search-produk"
                 placeholder="Cari nama bunga..."
                 class="w-full border border-gray-300 rounded-lg p-3"
                 aria-label="Cari produk bunga">
 
-            <select
-                id="filter-produk"
+            <select id="filter-produk"
                 class="w-full border border-gray-300 rounded-lg p-3">
-
                 <option value="semua">Semua Jenis Bunga</option>
                 <option value="mawar">Mawar</option>
                 <option value="lily">Lily</option>
                 <option value="tulip">Tulip</option>
                 <option value="matahari">Matahari</option>
                 <option value="campuran">Campuran</option>
-
             </select>
 
-            <select
-                id="sort-produk"
+            <select id="sort-produk"
                 class="w-full border border-gray-300 rounded-lg p-3">
-
                 <option value="default">Urutan Default</option>
                 <option value="termurah">Harga Termurah</option>
                 <option value="termahal">Harga Termahal</option>
                 <option value="nama">Nama Produk A-Z</option>
-
             </select>
 
             <p id="jumlah-hasil" class="font-semibold text-pink-600">
                 Menampilkan <?= count($produk) ?> produk
             </p>
 
+            <!-- FITUR FAVORIT -->
+            <div class="flex items-center justify-between bg-pink-50 rounded-xl p-4">
+                <div>
+                    <h3 class="font-bold text-pink-700">❤️ Bunga Favorit</h3>
+                    <p class="text-sm text-gray-600">
+                        Produk yang kamu sukai
+                    </p>
+                </div>
+
+                <p class="font-bold text-pink-600">
+                    <span id="jumlah-favorit">0</span> Favorit
+                </p>
+            </div>
+
         </div>
 
-        <!-- Daftar Produk dengan Foreach -->
+        <!-- Daftar Produk -->
         <div id="daftar-produk"
             class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
@@ -67,11 +74,22 @@ require_once "includes/header.php";
                     data-harga="<?= $item['harga'] ?>"
                     class="kartu-produk bg-white rounded-2xl shadow-md p-4 transition duration-300 hover:shadow-xl">
 
-                    <h3 class="font-bold text-xl mb-3">
-                        <a href="detail.php">
-                            <?= htmlspecialchars($item['nama']) ?>
-                        </a>
-                    </h3>
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-xl">
+                            <a href="detail.php">
+                                <?= htmlspecialchars($item['nama']) ?>
+                            </a>
+                        </h3>
+
+                        <button
+                            type="button"
+                            class="tombol-favorit text-2xl hover:scale-125 transition"
+                            data-produk="<?= htmlspecialchars($item['nama']) ?>"
+                            aria-label="Tambahkan ke favorit"
+                            aria-pressed="false">
+                            ♡
+                        </button>
+                    </div>
 
                     <img
                         src="<?= htmlspecialchars($item['gambar']) ?>"
@@ -113,7 +131,6 @@ require_once "includes/header.php";
         <div class="overflow-x-auto rounded-xl shadow-md">
 
             <table class="w-full border-collapse bg-white text-left">
-
                 <caption>Daftar harga produk Toko Bunga Dila</caption>
 
                 <thead>
@@ -136,11 +153,8 @@ require_once "includes/header.php";
                             data-harga="<?= $item['harga'] ?>">
 
                             <th scope="row"><?= $index + 1 ?></th>
-
                             <td><?= htmlspecialchars($item['nama']) ?></td>
-
                             <td><?= htmlspecialchars($item['jenis']) ?></td>
-
                             <td><?= formatRupiah($item['harga']) ?></td>
 
                         </tr>
@@ -148,7 +162,6 @@ require_once "includes/header.php";
                     <?php endforeach; ?>
 
                 </tbody>
-
             </table>
 
         </div>
@@ -157,7 +170,6 @@ require_once "includes/header.php";
 
 </main>
 
-<!-- Search, Filter, dan Sort -->
 <script>
     const pencarian = document.getElementById("search-produk");
     const filter = document.getElementById("filter-produk");
@@ -167,6 +179,50 @@ require_once "includes/header.php";
     const jumlahHasil = document.getElementById("jumlah-hasil");
     const produkKosong = document.getElementById("produk-kosong");
 
+    // Menyimpan data favorit
+    let favorit = JSON.parse(localStorage.getItem("favoritBunga")) || [];
+
+    const tombolFavorit = document.querySelectorAll(".tombol-favorit");
+    const jumlahFavorit = document.getElementById("jumlah-favorit");
+
+    function simpanFavorit() {
+        localStorage.setItem("favoritBunga", JSON.stringify(favorit));
+        jumlahFavorit.textContent = favorit.length;
+    }
+
+    function perbaruiTombolFavorit() {
+        tombolFavorit.forEach(function(tombol) {
+            const nama = tombol.dataset.produk;
+            const disukai = favorit.includes(nama);
+
+            tombol.textContent = disukai ? "❤️" : "♡";
+            tombol.setAttribute("aria-pressed", disukai);
+            tombol.setAttribute(
+                "aria-label",
+                disukai ? "Hapus dari favorit" : "Tambahkan ke favorit"
+            );
+        });
+
+        simpanFavorit();
+    }
+
+    tombolFavorit.forEach(function(tombol) {
+        tombol.addEventListener("click", function() {
+            const nama = tombol.dataset.produk;
+
+            if (favorit.includes(nama)) {
+                favorit = favorit.filter(item => item !== nama);
+            } else {
+                favorit.push(nama);
+            }
+
+            perbaruiTombolFavorit();
+        });
+    });
+
+    perbaruiTombolFavorit();
+
+    // Pencarian, filter, dan pengurutan
     function tampilkanProduk() {
         const kataKunci = pencarian.value.toLowerCase().trim();
         const jenisDipilih = filter.value;
