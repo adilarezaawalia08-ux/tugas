@@ -27,13 +27,3 @@ function tentukanStatusStok($stok) {
 }
 
 ?>
-// Fungsi menentukan status stok produk
-function tentukanStatusStok($stok) {
-    if ($stok <= 0) {
-        return "Habis";
-    } elseif ($stok < 5) {
-        return "Menipis";
-    } else {
-        return "Tersedia";
-    }
-}

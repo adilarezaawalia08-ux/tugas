@@ -1,9 +1,27 @@
 
 <?php
 require_once "functions.php";
-require_once "data-produk.php";
+require_once "koneksi.php";
 
 $judulHalaman = "Katalog - Toko Bunga Dila";
+
+// Mengambil kategori dari URL
+$kategori = strtolower(trim($_GET['kategori'] ?? ''));
+
+// Mengambil produk dari database menggunakan PDO
+$sql = "SELECT id, nama_produk AS nama, jenis, deskripsi, harga, gambar, alt
+        FROM produk";
+
+if ($kategori !== '' && $kategori !== 'semua') {
+    $sql .= " WHERE LOWER(jenis) = :kategori";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['kategori' => $kategori]);
+} else {
+    $stmt = $pdo->query($sql);
+}
+
+$produk = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 require_once "includes/header.php";
 ?>
@@ -25,21 +43,30 @@ require_once "includes/header.php";
                 aria-label="Cari produk bunga">
 
             <select id="filter-produk"
-                class="w-full border border-gray-300 rounded-lg p-3">
-                <option value="semua">Semua Jenis Bunga</option>
-                <option value="mawar">Mawar</option>
-                <option value="lily">Lily</option>
-                <option value="tulip">Tulip</option>
-                <option value="matahari">Matahari</option>
-                <option value="campuran">Campuran</option>
+                name="kategori"
+                class="w-full border border-gray-300 rounded-lg p-3"
+                onchange="window.location.href='katalog.php?kategori=' + this.value">
+
+                <option value="semua" <?= ($kategori === '' || $kategori === 'semua') ? 'selected' : '' ?>>
+                    Semua Jenis Bunga
+                </option>
+
+                <option value="mawar" <?= $kategori === 'mawar' ? 'selected' : '' ?>>Mawar</option>
+                <option value="lily" <?= $kategori === 'lily' ? 'selected' : '' ?>>Lily</option>
+                <option value="tulip" <?= $kategori === 'tulip' ? 'selected' : '' ?>>Tulip</option>
+                <option value="matahari" <?= $kategori === 'matahari' ? 'selected' : '' ?>>Matahari</option>
+                <option value="campuran" <?= $kategori === 'campuran' ? 'selected' : '' ?>>Campuran</option>
+
             </select>
 
             <select id="sort-produk"
                 class="w-full border border-gray-300 rounded-lg p-3">
+
                 <option value="default">Urutan Default</option>
                 <option value="termurah">Harga Termurah</option>
                 <option value="termahal">Harga Termahal</option>
                 <option value="nama">Nama Produk A-Z</option>
+
             </select>
 
             <p id="jumlah-hasil" class="font-semibold text-pink-600">
@@ -48,6 +75,7 @@ require_once "includes/header.php";
 
             <!-- FITUR FAVORIT -->
             <div class="flex items-center justify-between bg-pink-50 rounded-xl p-4">
+
                 <div>
                     <h3 class="font-bold text-pink-700">❤️ Bunga Favorit</h3>
                     <p class="text-sm text-gray-600">
@@ -58,6 +86,7 @@ require_once "includes/header.php";
                 <p class="font-bold text-pink-600">
                     <span id="jumlah-favorit">0</span> Favorit
                 </p>
+
             </div>
 
         </div>
@@ -75,6 +104,7 @@ require_once "includes/header.php";
                     class="kartu-produk bg-white rounded-2xl shadow-md p-4 transition duration-300 hover:shadow-xl">
 
                     <div class="flex justify-between items-center mb-3">
+
                         <h3 class="font-bold text-xl">
                             <a href="detail.php">
                                 <?= htmlspecialchars($item['nama']) ?>
@@ -89,6 +119,7 @@ require_once "includes/header.php";
                             aria-pressed="false">
                             ♡
                         </button>
+
                     </div>
 
                     <img
@@ -131,6 +162,7 @@ require_once "includes/header.php";
         <div class="overflow-x-auto rounded-xl shadow-md">
 
             <table class="w-full border-collapse bg-white text-left">
+
                 <caption>Daftar harga produk Toko Bunga Dila</caption>
 
                 <thead>
@@ -162,6 +194,7 @@ require_once "includes/header.php";
                     <?php endforeach; ?>
 
                 </tbody>
+
             </table>
 
         </div>
@@ -222,10 +255,9 @@ require_once "includes/header.php";
 
     perbaruiTombolFavorit();
 
-    // Pencarian, filter, dan pengurutan
+    // Pencarian dan pengurutan produk
     function tampilkanProduk() {
         const kataKunci = pencarian.value.toLowerCase().trim();
-        const jenisDipilih = filter.value;
 
         const kartu = Array.from(
             daftarProduk.querySelectorAll(".kartu-produk")
@@ -236,13 +268,7 @@ require_once "includes/header.php";
         );
 
         let hasil = kartu.filter(function(produk) {
-            const cocokNama = produk.dataset.nama.includes(kataKunci);
-
-            const cocokJenis =
-                jenisDipilih === "semua" ||
-                produk.dataset.jenis === jenisDipilih;
-
-            return cocokNama && cocokJenis;
+            return produk.dataset.nama.includes(kataKunci);
         });
 
         if (pengurutan.value === "termurah") {
@@ -284,7 +310,6 @@ require_once "includes/header.php";
     }
 
     pencarian.addEventListener("input", tampilkanProduk);
-    filter.addEventListener("change", tampilkanProduk);
     pengurutan.addEventListener("change", tampilkanProduk);
 </script>
 
