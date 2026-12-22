@@ -1,3 +1,24 @@
+
+<?php
+require_once "../includes/koneksi.php";
+require_once "../functions.php";
+
+// Menghapus produk menggunakan prepared statement
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus_id'])) {
+    $id = (int) $_POST['hapus_id'];
+
+    $stmt = $pdo->prepare("DELETE FROM produk WHERE id = ?");
+    $stmt->execute([$id]);
+
+    header("Location: produk.php");
+    exit;
+}
+
+// Mengambil data produk dari database
+$stmt = $pdo->query("SELECT id, nama_produk, harga, stok FROM produk ORDER BY id ASC");
+$data_produk = $stmt->fetchAll(PDO::FETCH_ASSOC);
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,259 +29,170 @@
     <link rel="stylesheet" href="../adl.css">
 
     <style>
-        /* LIGHT MODE */
-        .produk-content {
-            color: #1e293b;
-        }
-
+        .produk-content { color: #1e293b; }
         .produk-content h2,
         .produk-content th,
-        .produk-content td {
-            color: #1e293b;
-        }
+        .produk-content td { color: #1e293b; }
 
-        .produk-content .description {
-            color: #64748b;
-        }
+        .produk-table { background: white; }
+        .produk-table thead { background: #f1f5f9; }
 
-        .produk-table {
-            background: #ffffff;
-        }
-
-        .produk-table thead {
-            background: #f1f5f9;
-        }
-
-        .produk-table tbody tr {
-            border-color: #e2e8f0;
-        }
-
-        .status-tersedia {
-            display: inline-block;
-            background: #dcfce7 !important;
-            color: #15803d !important;
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
+        .status-tersedia,
+        .status-menipis,
         .status-habis {
             display: inline-block;
-            background: #fee2e2 !important;
-            color: #b91c1c !important;
             padding: 4px 12px;
             border-radius: 999px;
             font-size: 14px;
             font-weight: 600;
         }
 
-        .tombol-edit {
-            color: #2563eb !important;
-            font-weight: 600;
-        }
+        .status-tersedia { background: #dcfce7; color: #15803d; }
+        .status-menipis { background: #fef3c7; color: #b45309; }
+        .status-habis { background: #fee2e2; color: #b91c1c; }
 
-        .tombol-hapus {
-            color: #dc2626 !important;
-            font-weight: 600;
-        }
+        .tombol-edit { color: #2563eb; font-weight: 600; }
+        .tombol-hapus { color: #dc2626; font-weight: 600; }
 
-        /* DARK MODE */
+        body.dark-mode .produk-content,
         body.dark-mode .produk-content h2,
         body.dark-mode .produk-content th,
         body.dark-mode .produk-content td {
             color: #f8fafc !important;
         }
 
-        body.dark-mode .produk-content .description {
-            color: #cbd5e1 !important;
-        }
-
-        body.dark-mode .produk-table {
-            background: #1e293b !important;
-        }
-
-        body.dark-mode .produk-table thead {
-            background: #334155 !important;
-        }
-
-        body.dark-mode .produk-table tbody tr {
-            border-color: #475569 !important;
-        }
+        body.dark-mode .produk-table { background: #1e293b; }
+        body.dark-mode .produk-table thead { background: #334155; }
 
         body.dark-mode .status-tersedia {
-            background: #14532d !important;
-            color: #bbf7d0 !important;
+            background: #14532d; color: #bbf7d0;
         }
-
+        body.dark-mode .status-menipis {
+            background: #78350f; color: #fde68a;
+        }
         body.dark-mode .status-habis {
-            background: #7f1d1d !important;
-            color: #fecaca !important;
+            background: #7f1d1d; color: #fecaca;
         }
-
-        body.dark-mode .tombol-edit {
-            color: #93c5fd !important;
-        }
-
-        body.dark-mode .tombol-hapus {
-            color: #fca5a5 !important;
-        }
+        body.dark-mode .tombol-edit { color: #93c5fd; }
+        body.dark-mode .tombol-hapus { color: #fca5a5; }
     </style>
 </head>
 
 <body class="bg-slate-100 text-slate-800">
-    <div class="min-h-screen flex flex-col md:flex-row">
+<div class="min-h-screen flex flex-col md:flex-row">
 
-        <!-- SIDEBAR -->
-        <aside class="w-full md:w-64 bg-slate-900 text-white p-6 shrink-0">
-            <h1 class="text-2xl font-bold mb-4">Dila Admin</h1>
+    <aside class="w-full md:w-64 bg-slate-900 text-white p-6 shrink-0">
+        <h1 class="text-2xl font-bold mb-4">Dila Admin</h1>
 
-            <button id="mobile-menu-toggle"
-                class="mb-4 rounded-lg bg-pink-600 px-4 py-2 text-white md:hidden"
-                aria-expanded="false"
-                aria-controls="nav-menu">
-                ☰ Menu
-            </button>
+        <button id="mobile-menu-toggle"
+            class="mb-4 rounded-lg bg-pink-600 px-4 py-2 text-white md:hidden"
+            aria-expanded="false" aria-controls="nav-menu">
+            ☰ Menu
+        </button>
 
-            <nav id="nav-menu" class="hidden space-y-3 md:block">
-                <a href="dashboard.php"
-                    class="block hover:bg-slate-700 rounded-lg px-4 py-3">
-                    Dashboard
-                </a>
+        <nav id="nav-menu" class="hidden space-y-3 md:block">
+            <a href="dashboard.php" class="block hover:bg-slate-700 rounded-lg px-4 py-3">
+                Dashboard
+            </a>
+            <a href="produk.php" class="block bg-pink-600 rounded-lg px-4 py-3">
+                Data Produk
+            </a>
+            <a href="tambah-produk.php" class="block hover:bg-slate-700 rounded-lg px-4 py-3">
+                Tambah Produk
+            </a>
+            <a href="login.php" class="block hover:bg-slate-700 rounded-lg px-4 py-3">
+                Keluar
+            </a>
+        </nav>
+    </aside>
 
-                <a href="produk.php"
-                    class="block bg-pink-600 rounded-lg px-4 py-3">
-                    Data Produk
-                </a>
+    <main class="produk-content flex-1 min-w-0 p-6 md:p-8">
 
-                <a href="tambah-produk.php"
-                    class="block hover:bg-slate-700 rounded-lg px-4 py-3">
-                    Tambah Produk
-                </a>
-
-                <a href="login.php"
-                    class="block hover:bg-slate-700 rounded-lg px-4 py-3">
-                    Keluar
-                </a>
-            </nav>
-        </aside>
-
-        <!-- KONTEN -->
-        <main class="produk-content flex-1 min-w-0 p-6 md:p-8">
-
-            <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
-                <div>
-                    <h2 class="text-3xl font-bold">Data Produk</h2>
-                    <p class="description mt-2">
-                        Kelola produk Toko Bunga Dila.
-                    </p>
-                </div>
-
-                <div class="flex flex-wrap gap-3">
-                    <button id="dark-mode-toggle"
-                        class="bg-pink-500 hover:bg-pink-600 text-white px-4 py-3 rounded-lg">
-                        🌙 Dark Mode
-                    </button>
-
-                    <a href="tambah-produk.php"
-                        class="bg-pink-600 hover:bg-pink-700 text-white px-5 py-3 rounded-lg">
-                        + Tambah Produk
-                    </a>
-                </div>
+        <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+            <div>
+                <h2 class="text-3xl font-bold">Data Produk</h2>
+                <p class="mt-2">Kelola produk Toko Bunga Dila.</p>
             </div>
 
-            <!-- TABEL PRODUK -->
-            <section class="produk-table rounded-xl shadow-sm p-6">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left min-w-[650px]">
-                        <thead>
-                            <tr>
-                                <th class="p-4">No</th>
-                                <th class="p-4">Nama Produk</th>
-                                <th class="p-4">Harga</th>
-                                <th class="p-4">Status</th>
-                                <th class="p-4">Aksi</th>
-                            </tr>
-                        </thead>
+            <div class="flex flex-wrap gap-3">
+                <button id="dark-mode-toggle"
+                    class="bg-pink-500 hover:bg-pink-600 text-white px-4 py-3 rounded-lg">
+                    🌙 Dark Mode
+                </button>
 
-                        <tbody>
-                            <tr class="border-b">
-                                <td class="p-4">1</td>
-                                <td class="p-4">Mawar Putih Pink</td>
-                                <td class="p-4">Rp150.000</td>
-                                <td class="p-4">
-                                    <span class="status-tersedia">Tersedia</span>
-                                </td>
-                                <td class="p-4">
-                                    <a href="edit-produk.php" class="tombol-edit">Edit</a>
-                                    <button onclick="if (konfirmasiHapus('Mawar Putih Pink')) this.closest('tr').remove()"
-                                        class="tombol-hapus ml-3">Hapus</button>
-                                </td>
-                            </tr>
+                <a href="tambah-produk.php"
+                    class="bg-pink-600 hover:bg-pink-700 text-white px-5 py-3 rounded-lg">
+                    + Tambah Produk
+                </a>
+            </div>
+        </div>
 
-                            <tr class="border-b">
-                                <td class="p-4">2</td>
-                                <td class="p-4">Buket Lily</td>
-                                <td class="p-4">Rp175.000</td>
-                                <td class="p-4">
-                                    <span class="status-tersedia">Tersedia</span>
-                                </td>
-                                <td class="p-4">
-                                    <a href="edit-produk.php" class="tombol-edit">Edit</a>
-                                    <button onclick="if (konfirmasiHapus('Buket Lily')) this.closest('tr').remove()"
-                                        class="tombol-hapus ml-3">Hapus</button>
-                                </td>
-                            </tr>
+        <section class="produk-table rounded-xl shadow-sm p-6">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left min-w-[650px]">
+                    <thead>
+                        <tr>
+                            <th class="p-4">No</th>
+                            <th class="p-4">Nama Produk</th>
+                            <th class="p-4">Harga</th>
+                            <th class="p-4">Status</th>
+                            <th class="p-4">Aksi</th>
+                        </tr>
+                    </thead>
 
-                            <tr class="border-b">
-                                <td class="p-4">3</td>
-                                <td class="p-4">Buket Tulip</td>
-                                <td class="p-4">Rp200.000</td>
-                                <td class="p-4">
-                                    <span class="status-habis">Habis</span>
-                                </td>
-                                <td class="p-4">
-                                    <a href="edit-produk.php" class="tombol-edit">Edit</a>
-                                    <button onclick="if (konfirmasiHapus('Buket Tulip')) this.closest('tr').remove()"
-                                        class="tombol-hapus ml-3">Hapus</button>
-                                </td>
-                            </tr>
+                    <tbody>
+                    <?php if (count($data_produk) > 0): ?>
+                        <?php foreach ($data_produk as $index => $produk): ?>
+                            <?php
+                            $status = tentukanStatusStok($produk['stok']);
+                            $kelasStatus = 'status-' . strtolower($status);
+                            ?>
+                            <tr class="border-b border-slate-200">
+                                <td class="p-4"><?= $index + 1 ?></td>
 
-                            <tr class="border-b">
-                                <td class="p-4">4</td>
-                                <td class="p-4">Buket Matahari</td>
-                                <td class="p-4">Rp180.000</td>
                                 <td class="p-4">
-                                    <span class="status-tersedia">Tersedia</span>
+                                    <?= htmlspecialchars($produk['nama_produk']) ?>
                                 </td>
+
                                 <td class="p-4">
-                                    <a href="edit-produk.php" class="tombol-edit">Edit</a>
-                                    <button onclick="if (konfirmasiHapus('Buket Matahari')) this.closest('tr').remove()"
-                                        class="tombol-hapus ml-3">Hapus</button>
+                                    <?= formatRupiah($produk['harga']) ?>
+                                </td>
+
+                                <td class="p-4">
+                                    <span class="<?= $kelasStatus ?>">
+                                        <?= htmlspecialchars($status) ?>
+                                    </span>
+                                </td>
+
+                                <td class="p-4 whitespace-nowrap">
+                                    <a href="edit-produk.php?id=<?= (int) $produk['id'] ?>"
+                                        class="tombol-edit">Edit</a>
+
+                                    <form method="POST" class="inline"
+                                        onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
+                                        <input type="hidden" name="hapus_id"
+                                            value="<?= (int) $produk['id'] ?>">
+                                        <button type="submit"
+                                            class="tombol-hapus ml-3">Hapus</button>
+                                    </form>
                                 </td>
                             </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="5" class="p-4 text-center">
+                                Belum ada data produk.
+                            </td>
+                        </tr>
+                    <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-                            <tr>
-                                <td class="p-4">5</td>
-                                <td class="p-4">Thumbelina Pink</td>
-                                <td class="p-4">Rp225.000</td>
-                                <td class="p-4">
-                                    <span class="status-tersedia">Tersedia</span>
-                                </td>
-                                <td class="p-4">
-                                    <a href="edit-produk.php" class="tombol-edit">Edit</a>
-                                    <button onclick="if (konfirmasiHapus('Thumbelina Pink')) this.closest('tr').remove()"
-                                        class="tombol-hapus ml-3">Hapus</button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+    </main>
+</div>
 
-        </main>
-    </div>
-
-    <script src="../assets/js/main.js"></script>
+<script src="../assets/js/main.js"></script>
 </body>
 </html>

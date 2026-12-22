@@ -1,4 +1,16 @@
+
 <?php
+require_once "functions.php";
+require_once "includes/koneksi.php";
+
+// Mengambil 3 produk pertama dari database
+$stmt = $pdo->query("SELECT id, nama_produk, jenis, deskripsi, harga, gambar, alt
+                     FROM produk
+                     ORDER BY id ASC
+                     LIMIT 3");
+
+$produkUnggulan = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 $judulHalaman = "Beranda - Toko Bunga Dila";
 require_once "includes/header.php";
 ?>
@@ -19,6 +31,57 @@ require_once "includes/header.php";
             alt="Bunga lily segar impor"
             class="w-full max-w-lg h-auto rounded-xl object-cover"
             width="500">
+    </section>
+
+    <!-- Produk Unggulan -->
+    <section class="space-y-6">
+
+        <h2 class="text-2xl font-bold text-center">
+            Produk Unggulan
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <?php foreach ($produkUnggulan as $produk): ?>
+
+                <article class="bg-white rounded-2xl shadow-md p-4">
+
+                    <img
+                        src="<?= htmlspecialchars($produk['gambar']) ?>"
+                        alt="<?= htmlspecialchars($produk['alt']) ?>"
+                        class="w-full h-56 object-cover rounded-xl">
+
+                    <h3 class="text-xl font-bold mt-4">
+                        <?= htmlspecialchars($produk['nama_produk']) ?>
+                    </h3>
+
+                    <p class="text-gray-600 mt-2">
+                        <?= htmlspecialchars(singkatDeskripsi($produk['deskripsi'], 60)) ?>
+                    </p>
+
+                    <p class="font-semibold mt-3">
+                        Harga: <?= formatRupiah($produk['harga']) ?>
+                    </p>
+
+                    <a
+                        href="detail.php?id=<?= (int) $produk['id'] ?>"
+                        class="inline-block mt-4 bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600">
+                        Lihat Detail
+                    </a>
+
+                </article>
+
+            <?php endforeach; ?>
+
+        </div>
+
+        <div class="text-center">
+            <a href="katalog.php"
+                class="inline-block bg-slate-700 text-white px-6 py-3 rounded-lg hover:bg-slate-800">
+                Lihat Semua Produk
+            </a>
+        </div>
+
     </section>
 
     <!-- Tentang kami -->

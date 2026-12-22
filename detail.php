@@ -1,5 +1,23 @@
+
 <?php
-$judulHalaman = "Detail Produk - Toko Bunga Dila";
+require_once "functions.php";
+require_once "includes/koneksi.php";
+
+// Mengambil ID produk dari URL
+$id = $_GET['id'] ?? null;
+
+// Mengambil data produk berdasarkan ID menggunakan PDO
+$stmt = $pdo->prepare("SELECT * FROM produk WHERE id = ?");
+$stmt->execute([$id]);
+$produk = $stmt->fetch(PDO::FETCH_ASSOC);
+
+// Jika produk tidak ditemukan
+if (!$produk) {
+    die("Produk tidak ditemukan. <a href='katalog.php'>Kembali ke Katalog</a>");
+}
+
+$judulHalaman = "Detail Produk - " . $produk['nama_produk'];
+
 require_once "includes/header.php";
 ?>
 
@@ -12,7 +30,9 @@ require_once "includes/header.php";
             <li aria-hidden="true">/</li>
             <li><a href="katalog.php">Katalog</a></li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page">Buket Mawar Putih Pink</li>
+            <li aria-current="page">
+                <?= htmlspecialchars($produk['nama_produk']) ?>
+            </li>
         </ol>
     </nav>
 
@@ -27,14 +47,14 @@ require_once "includes/header.php";
                 </span>
 
                 <img
-                    src="img/mawarputihpink.jpg"
-                    alt="Buket mawar putih dan pink yang elegan"
+                    src="<?= htmlspecialchars($produk['gambar']) ?>"
+                    alt="<?= htmlspecialchars($produk['alt']) ?>"
                     class="w-full rounded-2xl object-cover shadow-md">
             </div>
 
             <!-- Informasi produk -->
             <div>
-                <h2>Buket Mawar Putih Pink</h2>
+                <h2><?= htmlspecialchars($produk['nama_produk']) ?></h2>
 
                 <!-- Tabs -->
                 <div data-tabs class="mt-5">
@@ -59,16 +79,14 @@ require_once "includes/header.php";
 
                     <div data-tab-panel="deskripsi" class="py-4">
                         <p>
-                            Buket mawar putih dan pink dengan tampilan
-                            elegan yang cocok diberikan sebagai hadiah
-                            untuk orang tersayang.
+                            <?= htmlspecialchars($produk['deskripsi']) ?>
                         </p>
                     </div>
 
                     <div data-tab-panel="keunggulan" class="hidden py-4">
                         <ul class="list-disc pl-6 space-y-2">
                             <li>Menggunakan bunga segar.</li>
-                            <li>Warna putih dan pink yang elegan.</li>
+                            <li>Memiliki tampilan yang menarik.</li>
                             <li>Cocok untuk berbagai momen spesial.</li>
                             <li>Dapat digunakan sebagai hadiah.</li>
                         </ul>
@@ -76,18 +94,19 @@ require_once "includes/header.php";
 
                 </div>
 
-               <!-- Harga produk -->
-<div class="mt-6 rounded-2xl border-2 border-pink-300 bg-pink-50 p-6">
+                
+<!-- Harga produk -->
+<div class="price-box mt-6 rounded-2xl border-2 border-pink-300 bg-pink-50 p-6">
 
-    <p class="text-sm font-semibold !text-pink-700">
+    <p class="text-sm font-semibold text-pink-700 dark-harga-label">
         Harga
     </p>
 
-    <p class="text-3xl font-bold !text-slate-900">
-        Rp150.000
+    <p class="text-3xl font-bold text-slate-900 dark-harga-nilai">
+        <?= formatRupiah($produk['harga']) ?>
     </p>
 
-    <p class="text-sm !text-slate-700">
+    <p class="text-sm text-slate-700 dark-harga-keterangan">
         Harga dapat menyesuaikan ukuran dan
         permintaan rangkaian.
     </p>
@@ -100,6 +119,7 @@ require_once "includes/header.php";
     </button>
 
 </div>
+
             </div>
 
         </div>
@@ -144,7 +164,10 @@ require_once "includes/header.php";
         </h2>
 
         <p class="mt-3 text-slate-700">
-            Kamu memilih Buket Mawar Putih Pink dengan harga Rp150.000.
+            Kamu memilih
+            <?= htmlspecialchars($produk['nama_produk']) ?>
+            dengan harga
+            <?= formatRupiah($produk['harga']) ?>.
             Apakah ingin melanjutkan pemesanan?
         </p>
 

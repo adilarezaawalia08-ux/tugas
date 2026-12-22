@@ -928,12 +928,26 @@ body.dark-mode main a.bg-white * {
     color: #102A43 !important;
 }
 
-/* Tombol simpan */
-body.dark-mode main button.bg-pink-500 {
-    color: #FFFFFF !important;
+
+
+
+/* Warna tulisan harga saat Dark Mode */
+body.dark-mode .dark-harga-label {
+    color: #9D174D !important;
 }
 
-/* Tulisan tabel */
-body.dark-mode main table td {
-    color: #FFFFFF !important;
+body.dark-mode .dark-harga-nilai {
+    color: #102A43 !important;
+}
+
+body.dark-mode .dark-harga-keterangan {
+    color: #334155 !important;
+}
+/* Memperjelas tulisan harga saat Dark Mode */
+body.dark-mode .price-box p {
+    color: #102A43 !important;
+}
+
+body.dark-mode .price-box {
+    background-color: #FFF1F5 !important;
 }

@@ -1,7 +1,6 @@
-
 <?php
 require_once "functions.php";
-require_once "koneksi.php";
+require_once "includes/koneksi.php";
 
 $judulHalaman = "Katalog - Toko Bunga Dila";
 
@@ -106,7 +105,7 @@ require_once "includes/header.php";
                     <div class="flex justify-between items-center mb-3">
 
                         <h3 class="font-bold text-xl">
-                            <a href="detail.php">
+                            <a href="detail.php?id=<?= $item['id'] ?>">
                                 <?= htmlspecialchars($item['nama']) ?>
                             </a>
                         </h3>
@@ -136,7 +135,7 @@ require_once "includes/header.php";
                         Harga: <?= formatRupiah($item['harga']) ?>
                     </p>
 
-                    <a href="detail.php"
+                    <a href="detail.php?id=<?= $item['id'] ?>"
                         class="inline-block mt-3 bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition">
                         Lihat Detail
                     </a>
