@@ -3,19 +3,25 @@
 require_once "../includes/koneksi.php";
 require_once "../functions.php";
 
-// Menghapus produk menggunakan prepared statement
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus_id'])) {
-    $id = (int) $_POST['hapus_id'];
+// Mengambil pesan sukses dari URL
+$pesanSukses = "";
 
-    $stmt = $pdo->prepare("DELETE FROM produk WHERE id = ?");
-    $stmt->execute([$id]);
-
-    header("Location: produk.php");
-    exit;
+if (isset($_GET['sukses'])) {
+    if ($_GET['sukses'] === 'tambah') {
+        $pesanSukses = "Produk berhasil ditambahkan!";
+    } elseif ($_GET['sukses'] === 'ubah') {
+        $pesanSukses = "Produk berhasil diperbarui!";
+    } elseif ($_GET['sukses'] === 'hapus') {
+        $pesanSukses = "Produk berhasil dihapus!";
+    }
 }
 
 // Mengambil data produk dari database
-$stmt = $pdo->query("SELECT id, nama_produk, harga, stok FROM produk ORDER BY id ASC");
+$stmt = $pdo->query(
+    "SELECT id, nama_produk, harga, stok
+     FROM produk
+     ORDER BY id ASC"
+);
 $data_produk = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -127,6 +133,12 @@ $data_produk = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
         </div>
 
+        <?php if ($pesanSukses !== ''): ?>
+            <div class="mb-6 rounded-lg bg-green-100 p-4 text-green-800">
+                <?= htmlspecialchars($pesanSukses) ?>
+            </div>
+        <?php endif; ?>
+
         <section class="produk-table rounded-xl shadow-sm p-6">
             <div class="overflow-x-auto">
                 <table class="w-full text-left min-w-[650px]">
@@ -168,13 +180,8 @@ $data_produk = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                     <a href="edit-produk.php?id=<?= (int) $produk['id'] ?>"
                                         class="tombol-edit">Edit</a>
 
-                                    <form method="POST" class="inline"
-                                        onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
-                                        <input type="hidden" name="hapus_id"
-                                            value="<?= (int) $produk['id'] ?>">
-                                        <button type="submit"
-                                            class="tombol-hapus ml-3">Hapus</button>
-                                    </form>
+                                    <a href="hapus-produk.php?id=<?= (int) $produk['id'] ?>"
+                                        class="tombol-hapus btn-hapus ml-3">Hapus</a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

@@ -1,4 +1,5 @@
 
+
 <?php
 require_once "../includes/koneksi.php";
 
@@ -22,23 +23,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pesanError = "Semua data wajib diisi dengan benar.";
     } else {
         try {
-            $sql = "INSERT INTO produk
-                    (nama_produk, jenis, deskripsi, harga, stok, gambar, alt)
-                    VALUES (?, ?, ?, ?, ?, ?, ?)";
+            // Mengecek apakah nama produk sudah digunakan
+            $cek = $pdo->prepare(
+                "SELECT COUNT(*) FROM produk WHERE nama_produk = ?"
+            );
+            $cek->execute([$nama]);
 
-            $stmt = $pdo->prepare($sql);
-            $stmt->execute([
-                $nama,
-                $jenis,
-                $deskripsi,
-                $harga,
-                $stok,
-                $gambar,
-                $alt
-            ]);
+            $jumlahNama = (int) $cek->fetchColumn();
 
-            header("Location: produk.php?status=berhasil");
-            exit;
+            if ($jumlahNama > 0) {
+                $pesanError = "Nama produk sudah dipakai, gunakan nama lain.";
+            } else {
+                // Menyimpan produk baru
+                $sql = "INSERT INTO produk
+                        (nama_produk, jenis, deskripsi, harga, stok, gambar, alt)
+                        VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+                $stmt = $pdo->prepare($sql);
+                $stmt->execute([
+                    $nama,
+                    $jenis,
+                    $deskripsi,
+                    $harga,
+                    $stok,
+                    $gambar,
+                    $alt
+                ]);
+
+                header("Location: produk.php?sukses=tambah");
+                exit;
+            }
 
         } catch (PDOException $e) {
             $pesanError = "Produk gagal disimpan. Silakan periksa kembali data.";
@@ -46,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
+
 
 <!DOCTYPE html>
 <html lang="id">
@@ -183,7 +198,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             <?php endif; ?>
 
-            <form method="POST">
+<form action="tambah-produk.php" method="POST">
 
                 <div class="mb-5">
                     <label for="nama">Nama Produk</label>

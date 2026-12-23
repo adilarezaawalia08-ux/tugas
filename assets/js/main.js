@@ -1,8 +1,23 @@
+
 // ========================================
 // FUNGSI KONFIRMASI HAPUS PRODUK
 // ========================================
-function konfirmasiHapus(namaProduk) {
-    return confirm(`Apakah kamu yakin ingin menghapus ${namaProduk}?`);
+function initKonfirmasiHapus() {
+    const tombolHapus = document.querySelectorAll(".btn-hapus");
+
+    tombolHapus.forEach(function (tombol) {
+        tombol.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            const yakin = confirm(
+                "Yakin ingin menghapus produk ini? Aksi ini tidak bisa dibatalkan."
+            );
+
+            if (yakin) {
+                window.location.href = tombol.href;
+            }
+        });
+    });
 }
 
 // ========================================
@@ -194,6 +209,7 @@ function initTabs() {
 // MENJALANKAN SEMUA FUNGSI
 // ========================================
 document.addEventListener("DOMContentLoaded", function () {
+    initKonfirmasiHapus();
     initFAQAccordion();
     initCopyPhoneButton();
     initMobileMenu();

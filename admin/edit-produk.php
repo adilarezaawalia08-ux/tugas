@@ -38,30 +38,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ) {
         $error = "Semua kolom wajib diisi dengan benar.";
     } else {
-        $sql = "UPDATE produk SET
-                nama_produk = ?,
-                jenis = ?,
-                harga = ?,
-                stok = ?,
-                deskripsi = ?,
-                gambar = ?,
-                alt = ?
-                WHERE id = ?";
+        // Mengecek nama produk selain produk yang sedang diedit
+        $cek = $pdo->prepare(
+            "SELECT COUNT(*) FROM produk
+             WHERE nama_produk = ? AND id != ?"
+        );
+        $cek->execute([$nama, $id]);
 
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([
-            $nama,
-            $jenis,
-            $harga,
-            $stok,
-            $deskripsi,
-            $gambar,
-            $alt,
-            $id
-        ]);
+        $jumlahNama = (int) $cek->fetchColumn();
 
-        header("Location: produk.php?status=diubah");
-        exit;
+        if ($jumlahNama > 0) {
+            $error = "Nama produk sudah dipakai, gunakan nama lain.";
+        } else {
+            $sql = "UPDATE produk SET
+                    nama_produk = ?,
+                    jenis = ?,
+                    harga = ?,
+                    stok = ?,
+                    deskripsi = ?,
+                    gambar = ?,
+                    alt = ?
+                    WHERE id = ?";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                $nama,
+                $jenis,
+                $harga,
+                $stok,
+                $deskripsi,
+                $gambar,
+                $alt,
+                $id
+            ]);
+
+            header("Location: produk.php?sukses=ubah");
+            exit;
+        }
     }
 
     // Menampilkan kembali data yang sedang diedit
@@ -78,6 +91,7 @@ function aman($nilai) {
     return htmlspecialchars((string) $nilai, ENT_QUOTES, 'UTF-8');
 }
 ?>
+
 
 <!DOCTYPE html>
 <html lang="id">
