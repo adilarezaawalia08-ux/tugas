@@ -1,5 +1,6 @@
 
 <?php
+require_once "../includes/proteksi.php";
 require_once "../includes/koneksi.php";
 
 // Mengambil ID produk dari URL

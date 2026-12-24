@@ -1,5 +1,6 @@
 
 <?php
+require_once "../includes/proteksi.php";
 require_once "../includes/koneksi.php";
 require_once "../functions.php";
 
